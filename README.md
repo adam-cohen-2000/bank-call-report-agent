@@ -1,6 +1,6 @@
 # bank-call-report-agent
 
-A data pipeline and question-answering app over public FFIEC Call Report data for US banks, built on Azure.
+A data pipeline and question-answering app over public FDIC Call Report data for US banks, built on Azure.
 
 ## What it does
 
