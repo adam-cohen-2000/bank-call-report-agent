@@ -12,7 +12,7 @@ SILVER_DIR = Path("data/silver")
 # Fields that must be cast to numbers. Everything else stays as text or date.
 NUMERIC_FIELDS = [
     "ASSET", "DEP", "DEPDOM", "DEPFOR", "EQ", "LIAB", "LNLSNET",
-    "NETINC", "NETINCQ", "ROA", "ROE", "LNLSDEPR",
+    "NETINC", "ROA", "ROE", "LNLSDEPR",
     "RBCRWAJ", "RBC1AAJ", "IDT1CER",
 ]
 

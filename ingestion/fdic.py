@@ -35,7 +35,7 @@ def get_institution(cert: int) -> dict:
 FINANCIAL_FIELDS = [
     "ID", "CERT", "NAME", "REPDTE", "RSSDID", "STALP", "CITY",
     "ASSET", "DEP", "DEPDOM", "DEPFOR", "EQ", "LIAB", "LNLSNET",
-    "NETINC", "NETINCQ", "ROA", "ROE", "LNLSDEPR",
+    "NETINC", "ROA", "ROE", "LNLSDEPR",
     "RBCRWAJ", "RBC1AAJ", "IDT1CER",
 ]
 
