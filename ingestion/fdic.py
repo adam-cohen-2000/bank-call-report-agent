@@ -2,6 +2,8 @@ import os
 import time
 import pandas as pd
 import requests
+import json
+from pathlib import Path
 
 BASE_URL = "https://banks.data.fdic.gov/api"
 USER_AGENT = os.getenv("FDIC_USER_AGENT", "bank-call-report-agent")
@@ -59,7 +61,45 @@ def fetch_quarter(report_date: str, certs: list[int]) -> pd.DataFrame:
     df["ASSET"] = df["ASSET"].astype("Int64")
     return df
 
+BRONZE_DIR = Path("data/bronze")
+
+
+def fetch_quarter_raw(report_date: str, certs: list[int]) -> dict:
+    """Return the unmodified API response for one quarter."""
+    cert_filter = " OR ".join(f"CERT:{c}" for c in certs)
+    filters = f"({cert_filter}) AND REPDTE:{report_date}"
+    return _get("financials", {"filters": filters, "limit": len(certs)})
+
+
+def write_bronze(report_date: str, raw: dict, root: Path = BRONZE_DIR) -> Path:
+    """Write the raw response to data/bronze/report_date=YYYY-MM-DD/financials.json."""
+    iso_date = f"{report_date[:4]}-{report_date[4:6]}-{report_date[6:]}"
+    out_dir = root / f"report_date={iso_date}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "financials.json"
+    out_path.write_text(json.dumps(raw, indent=2))
+    return out_path
+
+
+def is_loaded(report_date: str, root: Path = BRONZE_DIR) -> bool:
+    """True if this quarter already exists in bronze."""
+    iso_date = f"{report_date[:4]}-{report_date[4:6]}-{report_date[6:]}"
+    return (root / f"report_date={iso_date}" / "financials.json").exists()
+
+
+def run_ingestion(quarters: list[str], certs: list[int], root: Path = BRONZE_DIR) -> list[Path]:
+    """Load each quarter into bronze, skipping any already on disk."""
+    written = []
+    for report_date in quarters:
+        if is_loaded(report_date, root):
+            print(f"skip {report_date}: already in bronze")
+            continue
+        raw = fetch_quarter_raw(report_date, certs)
+        written.append(write_bronze(report_date, raw, root))
+        print(f"wrote {report_date}")
+    return written
+
 if __name__ == "__main__":
-    profile = get_institution(628)  # replace with a CERT you looked up
-    for key in sorted(profile):
-        print(f"{key}: {profile[key]}")
+    QUARTERS = ["20250331", "20250630", "20250930", "20251231", "20260331", "20260630", "20260930"]
+    CERTS = [628]  # add more CERTs here as you pick banks
+    run_ingestion(QUARTERS, CERTS)
