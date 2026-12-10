@@ -101,5 +101,5 @@ def run_ingestion(quarters: list[str], certs: list[int], root: Path = BRONZE_DIR
 
 if __name__ == "__main__":
     QUARTERS = ["20250331", "20250630", "20250930", "20251231", "20260331", "20260630", "20260930"]
-    CERTS = [628]  # add more CERTs here as you pick banks
+    CERTS = [628, 3510, 3511, 6548, 6384, 9846, 57957, 6672]
     run_ingestion(QUARTERS, CERTS)
