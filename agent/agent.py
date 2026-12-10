@@ -36,11 +36,14 @@ def ask(question: str, client: anthropic.Anthropic | None = None, con=None) -> d
 
     msg = client.messages.create(
         model=MODEL,
-        max_tokens=400,
+        max_tokens=1000,
         system=SYSTEM,
         messages=[{"role": "user", "content": question}],
     )
-    sql = msg.content[0].text.strip()
+    text_blocks = [b.text for b in msg.content if b.type == "text"]
+    if not text_blocks:
+        return {"answer": "The model returned no SQL.", "sql": None, "rows": None}
+    sql = text_blocks[0].strip()
 
     if sql == "CANNOT_ANSWER":
         return {"answer": "I can't answer that from this data.", "sql": None, "rows": None}
