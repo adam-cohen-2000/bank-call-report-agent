@@ -1,7 +1,7 @@
 import anthropic
 import pandas as pd
-
-from agent.guardrails import UnsafeSQLError
+import re
+from agent.guardrails import TABLE_REF, ALLOWED_TABLES, UnsafeSQLError
 from agent.runner import open_readonly, run_query
 
 MODEL = "claude-haiku-5-5"
@@ -56,11 +56,12 @@ def ask(question: str, client: anthropic.Anthropic | None = None, con=None) -> d
         return {"answer": "The query failed to run.", "sql": sql, "rows": None, "error": str(e)}
 
     return {
-        "answer": f"{len(rows)} row(s) returned from {_tables_used(sql)}.",
+        "answer": f"{len(rows)} row(s) from {', '.join(_tables_used(sql))}.",
         "sql": sql,
         "rows": rows,
     }
 
 
-def _tables_used(sql: str) -> str:
-    return ", ".join(t for t in ["bank_quarterly_metrics", "bank_trend"] if t in sql.lower())
+def _tables_used(sql: str) -> list[str]:
+    referenced = {t.lower() for t in TABLE_REF.findall(sql)}
+    return sorted(referenced & ALLOWED_TABLES)
