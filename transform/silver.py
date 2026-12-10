@@ -18,11 +18,10 @@ NUMERIC_FIELDS = [
 
 
 def load_bronze(root: Path = BRONZE_DIR) -> pd.DataFrame:
-    """Flatten every bronze financials.json into one DataFrame of raw records."""
+    """Read every bank-quarter file in bronze into one DataFrame of raw records."""
     records = []
-    for path in sorted(root.glob("report_date=*/financials.json")):
-        raw = json.loads(path.read_text())
-        records.extend(row["data"] for row in raw.get("data", []))
+    for path in sorted(root.glob("report_date=*/cert=*.json")):
+        records.append(json.loads(path.read_text())["data"])
     return pd.DataFrame(records)
 
 

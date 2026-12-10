@@ -71,32 +71,37 @@ def fetch_quarter_raw(report_date: str, certs: list[int]) -> dict:
     return _get("financials", {"filters": filters, "limit": len(certs)})
 
 
-def write_bronze(report_date: str, raw: dict, root: Path = BRONZE_DIR) -> Path:
-    """Write the raw response to data/bronze/report_date=YYYY-MM-DD/financials.json."""
+def _cert_path(report_date: str, cert: int, root: Path = BRONZE_DIR) -> Path:
     iso_date = f"{report_date[:4]}-{report_date[4:6]}-{report_date[6:]}"
-    out_dir = root / f"report_date={iso_date}"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "financials.json"
-    out_path.write_text(json.dumps(raw, indent=2))
-    return out_path
+    return root / f"report_date={iso_date}" / f"cert={cert}.json"
 
 
-def is_loaded(report_date: str, root: Path = BRONZE_DIR) -> bool:
-    """True if this quarter already exists in bronze."""
-    iso_date = f"{report_date[:4]}-{report_date[4:6]}-{report_date[6:]}"
-    return (root / f"report_date={iso_date}" / "financials.json").exists()
+def write_bronze(report_date: str, raw: dict, root: Path = BRONZE_DIR) -> list[Path]:
+    """Write each bank's raw record unchanged to report_date=YYYY-MM-DD/cert=N.json."""
+    paths = []
+    for row in raw.get("data", []):
+        path = _cert_path(report_date, row["data"]["CERT"], root)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(row, indent=2))
+        paths.append(path)
+    return paths
+
+
+def is_loaded(report_date: str, cert: int, root: Path = BRONZE_DIR) -> bool:
+    return _cert_path(report_date, cert, root).exists()
 
 
 def run_ingestion(quarters: list[str], certs: list[int], root: Path = BRONZE_DIR) -> list[Path]:
-    """Load each quarter into bronze, skipping any already on disk."""
+    """Load each quarter, fetching only the banks not yet on disk."""
     written = []
     for report_date in quarters:
-        if is_loaded(report_date, root):
-            print(f"skip {report_date}: already in bronze")
+        missing = [c for c in certs if not is_loaded(report_date, c, root)]
+        if not missing:
+            print(f"skip {report_date}: all banks already in bronze")
             continue
-        raw = fetch_quarter_raw(report_date, certs)
-        written.append(write_bronze(report_date, raw, root))
-        print(f"wrote {report_date}")
+        raw = fetch_quarter_raw(report_date, missing)
+        written.extend(write_bronze(report_date, raw, root))
+        print(f"wrote {report_date}: {len(raw.get('data', []))} of {len(missing)} missing banks")
     return written
 
 if __name__ == "__main__":
