@@ -37,9 +37,8 @@ def bank_quarterly_metrics(silver: pd.DataFrame) -> pd.DataFrame:
 def bank_trend(metrics: pd.DataFrame) -> pd.DataFrame:
     """Quarter-over-quarter change in each metric, per bank."""
     out = metrics[["CERT", "NAME", "REPDTE"]].copy()
-    grouped = metrics.groupby("CERT")[METRIC_COLS]
     for col in METRIC_COLS:
-        out[f"{col}_change"] = grouped[col].diff()
+        out[f"{col}_change"] = metrics.groupby("CERT")[col].diff()
     return out.reset_index(drop=True)
 
 
