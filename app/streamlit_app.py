@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-
+import os
 import pandas as pd
 import streamlit as st
 
@@ -12,6 +12,8 @@ from agent.runner import open_readonly  # noqa: E402
 from app.queries import (  # noqa: E402
     METRICS, bank_trend, list_banks, list_quarters, load_eval_results, quarter_ranking,
 )
+
+ALLOW_LIVE_AGENT = os.getenv("ALLOW_LIVE_AGENT") == "1"
 
 st.set_page_config(page_title="Bank Call Report Explorer", layout="wide")
 
@@ -96,11 +98,15 @@ with agent_tab:
             st.write(answer)
 
     st.divider()
-    enabled = st.toggle(
-        "Enable live agent",
-        value=False,
-        help="Each question calls Claude and costs a small amount. Off by default.",
-    )
+    if not ALLOW_LIVE_AGENT:
+        st.info("The live agent is turned off in this public demo. The example questions above show what it answers.")
+        enabled = False
+    else:
+        enabled = st.toggle(
+            "Enable live agent",
+            value=False,
+            help="Each question calls Claude and costs a small amount. Off by default.",
+        )
     if not enabled:
         st.info("The live agent is off. Turn it on above to ask your own question.")
     else:
