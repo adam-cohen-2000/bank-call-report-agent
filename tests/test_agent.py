@@ -41,3 +41,8 @@ def test_valid_sql_returns_rows_and_citation(tmp_path):
     assert len(r["rows"]) == 1
     assert "bank_quarterly_metrics" in r["answer"]
 
+def test_markdown_fenced_sql_is_accepted(tmp_path):
+    fenced = "```sql\nSELECT NAME FROM bank_quarterly_metrics\n```"
+    r = agent.ask("top roa", client=StubClient(fenced), con=_con(tmp_path))
+    assert r["rows"] is not None
+    assert len(r["rows"]) == 1

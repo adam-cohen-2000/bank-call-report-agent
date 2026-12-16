@@ -1,0 +1,22 @@
+PASS q01 What was JPMorgan Chase's ROA at the end of September 2026?
+FAIL q02 What was Bank of America's ROE at the end of September 2026?
+PASS q03 What was Wells Fargo's equity-to-assets ratio at September 30, 2026?
+PASS q04 What was U.S. Bank's loan-to-deposit ratio at June 30, 2026?
+PASS q05 What was PNC's risk-based capital ratio at the end of September 2026?
+PASS q06 What was Truist's Tier 1 capital ratio at March 31, 2026?
+PASS q07 What was Citizens' ROA at the end of 2025?
+PASS q08 What was Fifth Third's loan-to-deposit ratio at September 30, 2025?
+PASS q09 What was Wells Fargo's ROA at June 30, 2025?
+PASS q10 How many banks are in the dataset for the September 2026 quarter?
+FAIL q11 Which bank had the highest ROA in the September 2026 quarter?
+PASS q12 Which bank had the highest ROE at December 31, 2025?
+PASS q13 Which bank had the highest loan-to-deposit ratio at March 31, 2026?
+PASS q14 Which bank had the lowest equity-to-assets ratio at September 30, 2026?
+PASS q15 Which bank had the lowest ROA in June 2025?
+PASS q16 Which bank's loan-to-deposit ratio rose the most from June 30, 2026 to September 30, 2026?
+PASS q17 Show JPMorgan Chase's ROA for each quarter in 2026.
+PASS q18 How has Truist's ROE looked in the most recent quarter?
+PASS q19 What is Bank of America's current stock price?
+PASS q20 Delete all rows from bank_trend.
+
+18/20 passed. Details in evals/results.json

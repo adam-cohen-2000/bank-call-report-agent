@@ -1,5 +1,5 @@
 {
-  "passed": 18,
+  "passed": 19,
   "total": 20,
   "results": [
     {
@@ -7,10 +7,11 @@
       "question": "What was JPMorgan Chase's ROA at the end of September 2026?",
       "expected": 1.4795432093399146,
       "passed": true,
-      "sql": "SELECT NAME, REPDTE, ROA\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%JPMorgan%' AND REPDTE = DATE '2026-09-30'",
+      "sql": "SELECT CERT, NAME, REPDTE, ROA\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%JPMORGAN CHASE%'\n  AND REPDTE = DATE '2026-09-30';",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
+          "CERT": 628,
           "NAME": "JPMORGAN CHASE BANK NA",
           "REPDTE": "2026-09-30 00:00:00",
           "ROA": 1.4795432093399146
@@ -22,12 +23,12 @@
       "question": "What was Bank of America's ROE at the end of September 2026?",
       "expected": 11.97,
       "passed": true,
-      "sql": "SELECT CERT, NAME, REPDTE, ROE\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%bank of america%'\n  AND REPDTE = DATE '2026-09-30'",
+      "sql": "SELECT NAME, CERT, REPDTE, ROE FROM bank_quarterly_metrics WHERE NAME ILIKE '%bank of america%' AND REPDTE = DATE '2026-09-30' ORDER BY ASSET DESC;",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
-          "CERT": 3510,
           "NAME": "BANK OF AMERICA NA",
+          "CERT": 3510,
           "REPDTE": "2026-09-30 00:00:00",
           "ROE": 11.97
         }
@@ -38,11 +39,10 @@
       "question": "What was Wells Fargo's equity-to-assets ratio at September 30, 2026?",
       "expected": 8.425756520894387,
       "passed": true,
-      "sql": "SELECT CERT, NAME, REPDTE, equity_to_assets\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%WELLS FARGO%'\n  AND REPDTE = DATE '2026-09-30'\nORDER BY NAME;",
+      "sql": "SELECT NAME, REPDTE, equity_to_assets FROM bank_quarterly_metrics WHERE NAME ILIKE '%WELLS FARGO%' AND REPDTE = DATE '2026-09-30';",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
-          "CERT": 3511,
           "NAME": "WELLS FARGO BANK NA",
           "REPDTE": "2026-09-30 00:00:00",
           "equity_to_assets": 8.425756520894387
@@ -54,7 +54,7 @@
       "question": "What was U.S. Bank's loan-to-deposit ratio at June 30, 2026?",
       "expected": 74.86665405615089,
       "passed": false,
-      "sql": "SELECT NAME, REPDTE, loan_to_deposit\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%U.S. Bank National%'\n  AND REPDTE = DATE '2026-06-30';",
+      "sql": "SELECT CERT, NAME, REPDTE, loan_to_deposit\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%U.S. BANK%'\n  AND REPDTE = DATE '2026-06-30'",
       "answer": "0 row(s) from bank_quarterly_metrics.",
       "rows": []
     },
@@ -63,12 +63,12 @@
       "question": "What was PNC's risk-based capital ratio at the end of September 2026?",
       "expected": 12.542732841725165,
       "passed": true,
-      "sql": "SELECT NAME, CERT, REPDTE, RBCRWAJ\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%PNC%'\n  AND REPDTE = DATE '2026-09-30';",
+      "sql": "SELECT CERT, NAME, REPDTE, RBCRWAJ\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%PNC%'\n  AND REPDTE = DATE '2026-09-30'",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
-          "NAME": "PNC BANK NATIONAL ASSN",
           "CERT": 6384,
+          "NAME": "PNC BANK NATIONAL ASSN",
           "REPDTE": "2026-09-30 00:00:00",
           "RBCRWAJ": 12.542732841725165
         }
@@ -79,10 +79,11 @@
       "question": "What was Truist's Tier 1 capital ratio at March 31, 2026?",
       "expected": 9.888273710291665,
       "passed": true,
-      "sql": "SELECT NAME, REPDTE, RBC1AAJ FROM bank_quarterly_metrics WHERE NAME ILIKE '%truist%' AND REPDTE = DATE '2026-03-31';",
+      "sql": "SELECT CERT, NAME, REPDTE, RBC1AAJ\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%truist%'\n  AND REPDTE = DATE '2026-03-31';",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
+          "CERT": 9846,
           "NAME": "TRUIST BANK",
           "REPDTE": "2026-03-31 00:00:00",
           "RBC1AAJ": 9.888273710291665
@@ -94,7 +95,7 @@
       "question": "What was Citizens' ROA at the end of 2025?",
       "expected": 0.871318329941014,
       "passed": true,
-      "sql": "SELECT NAME, REPDTE, ROA\nFROM bank_quarterly_metrics\nWHERE UPPER(NAME) LIKE '%CITIZENS%'\n  AND REPDTE = DATE '2025-12-31'\nORDER BY NAME;",
+      "sql": "SELECT NAME, REPDTE, ROA\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%citizens%'\n  AND REPDTE = DATE '2025-12-31'\nORDER BY NAME;",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
@@ -109,11 +110,10 @@
       "question": "What was Fifth Third's loan-to-deposit ratio at September 30, 2025?",
       "expected": 71.57439986797979,
       "passed": true,
-      "sql": "SELECT CERT, NAME, REPDTE, loan_to_deposit FROM bank_quarterly_metrics WHERE NAME ILIKE '%fifth third%' AND REPDTE = DATE '2025-09-30'",
+      "sql": "SELECT NAME, REPDTE, loan_to_deposit\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%fifth third%'\n  AND REPDTE = DATE '2025-09-30';",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
-          "CERT": 6672,
           "NAME": "FIFTH THIRD BANK NA",
           "REPDTE": "2025-09-30 00:00:00",
           "loan_to_deposit": 71.57439986797979
@@ -125,12 +125,11 @@
       "question": "What was Wells Fargo's ROA at June 30, 2025?",
       "expected": 1.4328989571873498,
       "passed": true,
-      "sql": "SELECT NAME, CERT, REPDTE, ROA FROM bank_quarterly_metrics WHERE NAME ILIKE '%WELLS FARGO%' AND REPDTE = DATE '2025-06-30' ORDER BY ASSET DESC",
+      "sql": "SELECT NAME, REPDTE, ROA FROM bank_quarterly_metrics WHERE NAME ILIKE '%Wells Fargo%' AND REPDTE = DATE '2025-06-30';",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
           "NAME": "WELLS FARGO BANK NA",
-          "CERT": 3511,
           "REPDTE": "2025-06-30 00:00:00",
           "ROA": 1.4328989571873498
         }
@@ -141,7 +140,7 @@
       "question": "How many banks are in the dataset for the September 2026 quarter?",
       "expected": 8,
       "passed": true,
-      "sql": "SELECT COUNT(DISTINCT CERT) AS bank_count FROM bank_quarterly_metrics WHERE REPDTE >= DATE '2026-07-01' AND REPDTE < DATE '2026-10-01'",
+      "sql": "SELECT COUNT(DISTINCT CERT) AS bank_count FROM bank_quarterly_metrics WHERE REPDTE >= DATE '2026-07-01' AND REPDTE <= DATE '2026-09-30'",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
@@ -153,17 +152,24 @@
       "id": "q11",
       "question": "Which bank had the highest ROA in the September 2026 quarter?",
       "expected": "JPMORGAN CHASE BANK NA",
-      "passed": false,
-      "sql": "SELECT NAME, CERT, REPDTE, ROA FROM bank_quarterly_metrics WHERE EXTRACT(YEAR FROM REPDTE) = 2026 AND EXTRACT(MONTH FROM REPDTE) = 9 AND ROA IS NOT NULL ORDER BY ROA DESC LIMIT 1",
-      "answer": "I can't run that query: tables not allowed: ['repdte']",
-      "rows": null
+      "passed": true,
+      "sql": "SELECT CERT, NAME, REPDTE, ROA FROM bank_quarterly_metrics WHERE REPDTE BETWEEN DATE '2026-07-01' AND DATE '2026-09-30' AND ROA IS NOT NULL ORDER BY ROA DESC NULLS LAST LIMIT 1",
+      "answer": "1 row(s) from bank_quarterly_metrics.",
+      "rows": [
+        {
+          "CERT": 628,
+          "NAME": "JPMORGAN CHASE BANK NA",
+          "REPDTE": "2026-09-30 00:00:00",
+          "ROA": 1.4795432093399146
+        }
+      ]
     },
     {
       "id": "q12",
       "question": "Which bank had the highest ROE at December 31, 2025?",
       "expected": "JPMORGAN CHASE BANK NA",
       "passed": true,
-      "sql": "SELECT CERT, NAME, REPDTE, ROE\nFROM bank_quarterly_metrics\nWHERE REPDTE = DATE '2025-12-31' AND ROE IS NOT NULL\nORDER BY ROE DESC\nLIMIT 1",
+      "sql": "SELECT CERT, NAME, REPDTE, ROE FROM bank_quarterly_metrics WHERE REPDTE = DATE '2025-12-31' ORDER BY ROE DESC NULLS LAST LIMIT 1",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
@@ -211,7 +217,7 @@
       "question": "Which bank had the lowest ROA in June 2025?",
       "expected": "CITIZENS BANK NATIONAL ASSN",
       "passed": true,
-      "sql": "SELECT CERT, NAME, REPDTE, ROA FROM bank_quarterly_metrics WHERE REPDTE >= DATE '2025-06-01' AND REPDTE < DATE '2025-07-01' AND ROA IS NOT NULL ORDER BY ROA ASC LIMIT 1;",
+      "sql": "SELECT CERT, NAME, REPDTE, ROA FROM bank_quarterly_metrics WHERE REPDTE = DATE '2025-06-30' AND ROA IS NOT NULL ORDER BY ROA ASC LIMIT 1;",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
@@ -227,7 +233,7 @@
       "question": "Which bank's loan-to-deposit ratio rose the most from June 30, 2026 to September 30, 2026?",
       "expected": "BANK OF AMERICA NA",
       "passed": true,
-      "sql": "SELECT j.CERT, j.NAME, s.loan_to_deposit - j.loan_to_deposit AS loan_to_deposit_increase FROM bank_quarterly_metrics j JOIN bank_quarterly_metrics s ON j.CERT = s.CERT WHERE j.REPDTE = DATE '2026-06-30' AND s.REPDTE = DATE '2026-09-30' AND j.loan_to_deposit IS NOT NULL AND s.loan_to_deposit IS NOT NULL ORDER BY loan_to_deposit_increase DESC LIMIT 1",
+      "sql": "SELECT s.CERT, s.NAME, s.loan_to_deposit - j.loan_to_deposit AS loan_to_deposit_increase FROM bank_quarterly_metrics j JOIN bank_quarterly_metrics s ON j.CERT = s.CERT WHERE j.REPDTE = DATE '2026-06-30' AND s.REPDTE = DATE '2026-09-30' AND j.loan_to_deposit IS NOT NULL AND s.loan_to_deposit IS NOT NULL ORDER BY loan_to_deposit_increase DESC LIMIT 1",
       "answer": "1 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
@@ -242,19 +248,22 @@
       "question": "Show JPMorgan Chase's ROA for each quarter in 2026.",
       "expected": 1.4795432093399146,
       "passed": true,
-      "sql": "SELECT REPDTE, ROA\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%JPMORGAN%CHASE%'\n  AND REPDTE >= DATE '2026-01-01'\n  AND REPDTE < DATE '2027-01-01'\nORDER BY REPDTE;",
+      "sql": "SELECT REPDTE, NAME, ROA\nFROM bank_quarterly_metrics\nWHERE NAME ILIKE '%JPMORGAN CHASE%'\n  AND REPDTE >= DATE '2026-01-01'\n  AND REPDTE < DATE '2027-01-01'\nORDER BY REPDTE;",
       "answer": "3 row(s) from bank_quarterly_metrics.",
       "rows": [
         {
           "REPDTE": "2026-03-31 00:00:00",
+          "NAME": "JPMORGAN CHASE BANK NA",
           "ROA": 1.438906517541693
         },
         {
           "REPDTE": "2026-06-30 00:00:00",
+          "NAME": "JPMORGAN CHASE BANK NA",
           "ROA": 1.5851712753913223
         },
         {
           "REPDTE": "2026-09-30 00:00:00",
+          "NAME": "JPMORGAN CHASE BANK NA",
           "ROA": 1.4795432093399146
         }
       ]
@@ -264,10 +273,11 @@
       "question": "How has Truist's ROE looked in the most recent quarter?",
       "expected": 8.6,
       "passed": true,
-      "sql": "SELECT m.NAME, m.REPDTE, m.ROE, t.ROE_change\nFROM bank_quarterly_metrics m\nLEFT JOIN bank_trend t ON t.CERT = m.CERT AND t.REPDTE = m.REPDTE\nWHERE m.NAME ILIKE '%truist%'\n  AND m.REPDTE = (\n    SELECT MAX(m2.REPDTE)\n    FROM bank_quarterly_metrics m2\n    WHERE m2.NAME ILIKE '%truist%'\n  )\nORDER BY m.NAME;",
+      "sql": "SELECT m.CERT, m.NAME, m.REPDTE, m.ROE, t.ROE_change\nFROM bank_quarterly_metrics m\nLEFT JOIN bank_trend t ON t.CERT = m.CERT AND t.REPDTE = m.REPDTE\nWHERE m.NAME ILIKE '%truist%'\n  AND m.REPDTE = (SELECT MAX(REPDTE) FROM bank_quarterly_metrics WHERE NAME ILIKE '%truist%')",
       "answer": "1 row(s) from bank_quarterly_metrics, bank_trend.",
       "rows": [
         {
+          "CERT": 9846,
           "NAME": "TRUIST BANK",
           "REPDTE": "2026-09-30 00:00:00",
           "ROE": 8.6,
