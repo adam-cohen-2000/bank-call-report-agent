@@ -39,12 +39,12 @@ def test_expected_top_change(gold):
 
 def test_value_passes_within_tolerance():
     rows = pd.DataFrame([{"ROA": 1.505}])
-    assert passes({"kind": "value"}, rows, 1.5)
+    assert passes({"kind": "value", "column": "ROA"}, rows, 1.5)
 
 
 def test_value_fails_outside_tolerance():
     rows = pd.DataFrame([{"ROA": 1.2}])
-    assert not passes({"kind": "value"}, rows, 1.5)
+    assert not passes({"kind": "value", "column": "ROA"}, rows, 1.5)
 
 
 def test_top_passes_when_first_row_matches():
@@ -64,3 +64,16 @@ def test_no_rows_passes_only_when_no_rows_returned():
 
 def test_empty_result_fails_answerable_check():
     assert not passes({"kind": "value"}, pd.DataFrame(), 1.5)
+
+def test_value_fails_when_wrong_column_matches():
+    rows = pd.DataFrame([{"ROE": 1.5, "ROA": 1.2}])
+    assert not passes({"kind": "value", "column": "ROA"}, rows, 1.5)
+
+def test_value_accepts_aliased_column_with_right_value():
+    rows = pd.DataFrame([{"tier1_capital_ratio_pct": 9.888}])
+    assert passes({"kind": "value", "column": "RBC1AAJ"}, rows, 9.888273710291665)
+
+
+def test_value_rejects_wrong_value_even_with_alias():
+    rows = pd.DataFrame([{"tier1_capital_ratio_pct": 1.2}])
+    assert not passes({"kind": "value", "column": "RBC1AAJ"}, rows, 9.888273710291665)

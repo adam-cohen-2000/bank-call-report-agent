@@ -48,9 +48,11 @@ def passes(check: dict, rows: pd.DataFrame | None, expected) -> bool:
         return False
     if check["kind"] == "value":
         col = check["column"]
-        if col not in rows.columns:
-            return False
-        vals = pd.to_numeric(rows[col], errors="coerce").dropna()
+        if col in rows.columns:
+            vals = pd.to_numeric(rows[col], errors="coerce").dropna()
+        else:
+            # Agent may alias the column, so fall back to any numeric column.
+            vals = rows.select_dtypes("number").stack()
         return bool((vals - expected).abs().le(TOL).any())
     if check["kind"] == "count":
         nums = rows.select_dtypes("number").to_numpy().ravel()
@@ -80,6 +82,7 @@ def main() -> None:
             "passed": ok,
             "sql": answer.get("sql"),
             "answer": answer.get("answer"),
+            "rows": None if answer.get("rows") is None else answer["rows"].head(5).to_dict("records"),
         })
         print(f"{'PASS' if ok else 'FAIL'} {q['id']} {q['question']}")
     passed = sum(r["passed"] for r in results)
