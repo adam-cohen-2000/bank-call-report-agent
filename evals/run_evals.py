@@ -46,9 +46,15 @@ def passes(check: dict, rows: pd.DataFrame | None, expected) -> bool:
         return rows is None
     if rows is None or rows.empty:
         return False
-    if check["kind"] in ("value", "count"):
-        numbers = rows.select_dtypes("number").to_numpy().ravel()
-        return any(abs(float(v) - expected) <= TOL for v in numbers)
+    if check["kind"] == "value":
+        col = check["column"]
+        if col not in rows.columns:
+            return False
+        vals = pd.to_numeric(rows[col], errors="coerce").dropna()
+        return bool((vals - expected).abs().le(TOL).any())
+    if check["kind"] == "count":
+        nums = rows.select_dtypes("number").to_numpy().ravel()
+        return any(float(v) == expected for v in nums)
     if check["kind"] in ("top", "top_change"):
         return "NAME" in rows.columns and str(rows["NAME"].iloc[0]) == expected
     raise ValueError(f"unknown check kind: {check['kind']}")
