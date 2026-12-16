@@ -1,5 +1,6 @@
 import datetime
-
+import json
+from pathlib import Path
 import duckdb
 import pandas as pd
 
@@ -45,3 +46,11 @@ def quarter_ranking(con: duckdb.DuckDBPyConnection, quarter: str, metric_col: st
         f"WHERE REPDTE = ? ORDER BY {metric_col} DESC NULLS LAST"
     )
     return con.execute(sql, [datetime.date.fromisoformat(quarter)]).df()
+
+EVAL_RESULTS = Path("evals/results.json")
+
+def load_eval_results(path: Path = EVAL_RESULTS) -> dict | None:
+    """Return the latest eval run, or None if no run exists yet."""
+    if not path.exists():
+        return None
+    return json.loads(path.read_text())
