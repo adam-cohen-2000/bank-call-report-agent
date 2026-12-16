@@ -75,4 +75,6 @@ FDIC BankFind API, Call Report financials (`/financials` endpoint). Public data,
 
 ## Deployment
 
-Not deployed yet. Planned: Streamlit Community Cloud, with the agent switched off.
+Live demo: https://bank-call-report-agent-adam-cohen-2000.streamlit.app/
+
+Deployed on Streamlit Community Cloud from the `main` branch. The public demo shows the Explore tab, the cached example answers, and the eval results. The live agent is switched off in the public deployment, so visitors don't trigger API calls. To run the live agent locally, see "Running locally."
