@@ -43,7 +43,7 @@ def ask(question: str, client: anthropic.Anthropic | None = None, con=None) -> d
     text_blocks = [b.text for b in msg.content if b.type == "text"]
     if not text_blocks:
         return {"answer": "The model returned no SQL.", "sql": None, "rows": None}
-    sql = text_blocks[0].strip()
+    sql = _clean_sql(text_blocks[0])
 
     if sql == "CANNOT_ANSWER":
         return {"answer": "I can't answer that from this data.", "sql": None, "rows": None}
@@ -65,3 +65,10 @@ def ask(question: str, client: anthropic.Anthropic | None = None, con=None) -> d
 def _tables_used(sql: str) -> list[str]:
     referenced = {t.lower() for t in TABLE_REF.findall(sql)}
     return sorted(referenced & ALLOWED_TABLES)
+
+def _clean_sql(text: str) -> str:
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1] if "\n" in text else text
+        text = text.rsplit("```", 1)[0]
+    return text.strip()

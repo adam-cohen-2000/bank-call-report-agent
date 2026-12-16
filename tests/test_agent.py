@@ -40,3 +40,4 @@ def test_valid_sql_returns_rows_and_citation(tmp_path):
     r = agent.ask("top roa", client=StubClient("SELECT NAME FROM bank_quarterly_metrics"), con=_con(tmp_path))
     assert len(r["rows"]) == 1
     assert "bank_quarterly_metrics" in r["answer"]
+
