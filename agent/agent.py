@@ -17,6 +17,16 @@ Table bank_trend: quarter-over-quarter change per bank.
   CERT, NAME, REPDTE, and <metric>_change for loan_to_deposit,
   equity_to_assets, ROA, ROE, RBCRWAJ, RBC1AAJ.
   The first quarter for each bank has null changes.
+
+Banks in the data (filter by CERT when you can, otherwise use the exact NAME):
+- CERT 628: JPMORGAN CHASE BANK NA
+- CERT 3510: BANK OF AMERICA NA
+- CERT 3511: WELLS FARGO BANK NA
+- CERT 6548: U S BANK NATIONAL ASSN
+- CERT 6384: PNC BANK NATIONAL ASSN
+- CERT 9846: TRUIST BANK
+- CERT 57957: CITIZENS BANK NATIONAL ASSN
+- CERT 6672: FIFTH THIRD BANK NA
 """
 
 SYSTEM = f"""You translate questions about US bank data into one DuckDB SQL query.
